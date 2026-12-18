@@ -181,10 +181,15 @@ class Mission:
         """Условие означает, что двигатель ещё должен работать."""
         print(name)
         ship = self.ship
+        ship.control.throttle = 0
         self.pilot.reference_frame = ship.orbital_reference_frame
         self.pilot.target_direction = (0, 1, 0) if prograde else (0, -1, 0)
         self.pilot.engaged = True
-        self.pilot.wait()
+        # Ограничиваем ожидание, затем проверяем фактическую угловую ошибку.
+        self.pilot.wait(timeout=30)
+        angle = self.pilot.error
+        if not math.isfinite(angle) or abs(angle) > 3:
+            raise RuntimeError(f"Нет ориентации перед включением, ошибка {angle}°")
         if not condition():
             ship.control.throttle = 0
             return
@@ -213,7 +218,10 @@ class Mission:
         if orbit.eccentricity >= 1:
             raise RuntimeError("Траектория не замкнута")
         if target is not None:
-            print("Высоты орбиты, м:", orbit.apoapsis_altitude, orbit.periapsis_altitude)
+            apo, peri = orbit.apoapsis_altitude, orbit.periapsis_altitude
+            print(f"Апоцентр {apo:.1f} м, перицентр {peri:.1f} м, e = {orbit.eccentricity:.6f}")
+            print(f"Отклонения от цели {target:.0f} м: {apo-target:+.1f} и {peri-target:+.1f} м")
+            # Защита от недобора высоты. Круговость таким условием не проверяется.
             if orbit.periapsis_altitude < target - 2 * TOLERANCE:
                 raise RuntimeError("Перицентр ниже допуска")
 
@@ -302,6 +310,7 @@ class Mission:
             raise RuntimeError("Не удалось снизить перицентр")
 
     def retrograde(self, timeout=30):
+        self.ship.control.throttle = 0
         self.pilot.reference_frame = self.ship.surface_velocity_reference_frame
         self.pilot.target_direction = (0, -1, 0)
         self.pilot.engaged = True
@@ -440,9 +449,9 @@ def set_altitude(chute):
 
 def main(checked=False):
     connection = krpc.connect(name="Gelios")
-    filename = time.strftime("telemetria_%H%M%S.csv")
+    filename = time.strftime("telemetria_%Y%m%d_%H%M%S.csv")
     try:
-        with open(filename, "w", newline="", encoding="utf-8") as file:
+        with open(filename, "x", newline="", encoding="utf-8") as file:
             mission = Mission(connection.space_center, file, checked)
             try:
                 mission.ascent()
@@ -452,10 +461,10 @@ def main(checked=False):
                 mission.land()
             except KeyboardInterrupt:
                 print("Полёт остановлен пользователем")
+                raise SystemExit(130)
             except Exception as error:
                 print("Ошибка:", error)
-                if checked:
-                    raise
+                raise
             finally:
                 try:
                     mission.ship.control.throttle = 0
