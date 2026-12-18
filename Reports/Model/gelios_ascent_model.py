@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Two-stage planar rocket ascent model using RK4 and a JSON vehicle config.
+"""Учебный пример. Атмосфера неподвижна в инерциальной системе.
+Начальная скорость на восток не задаёт вращения воздуха. В шаблоне JSON
+не заполнены параметры ракеты и атмосферы. Калибровки по GELIOS_1 нет.
+
+Two-stage planar rocket ascent model using RK4 and a JSON vehicle config.
 
 This is a point-mass approximation, not a clone of KSP's aerodynamics. Run it
 only after filling the calibration template with measured vehicle data.

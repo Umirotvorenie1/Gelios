@@ -11,6 +11,7 @@ import argparse
 import csv
 import math
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import TextIO
 
@@ -101,6 +102,12 @@ def describe(result: Hohmann, return_periapsis_m: float | None) -> str:
     return "\n".join(lines)
 
 
+def altitude_km(metres: str, target: float = 0) -> str:
+    """Округляем десятичные метры из CSV до целого метра перед выводом."""
+    km = (Decimal(metres) - Decimal(str(target))) / 1000
+    return format(km.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP), "+.3f" if target else ".3f")
+
+
 def compare_telemetry(path: Path, body: Body, h_target_m: float) -> str:
     """Сравнить орбитальную скорость в последнем отсчёте выбранного этапа KSP."""
     with path.open("r", newline="", encoding="utf-8-sig") as stream:
@@ -117,18 +124,17 @@ def compare_telemetry(path: Path, body: Body, h_target_m: float) -> str:
     row = selected[-1]
     altitude = float(row["altitude_m"])
     measured_speed = float(row["orbital_speed_ms"])
-    measured_apo = float(row["apoapsis_m"])
-    measured_peri = float(row["periapsis_m"])
     r = body.radius_m + altitude
     circular_speed = math.sqrt(body.mu_m3_s2 / r)
     speed_error = measured_speed - circular_speed
     lines = [
         f"Телеметрия: {path}",
         f"Последний отсчёт этапа «{stage}»: t = {float(row['t_s']):.2f} с; h = {altitude/1000:.3f} км",
+        f"Тяга в этой строке: {float(row['thrust_N'])/1000:.1f} кН. Это отсчёт внутри этапа.",
         f"Скорость KSP: {measured_speed:.3f} м/с; круговая скорость модели на этой высоте: {circular_speed:.3f} м/с",
         f"Разность скорости: {speed_error:+.3f} м/с ({speed_error/circular_speed*100:+.3f}%)",
-        f"Орбита в момент отсчёта по kRPC: апоцентр {measured_apo/1000:.3f} км; перицентр {measured_peri/1000:.3f} км",
-        f"Отклонение от заданной высоты {h_target_m/1000:.1f} км: апоцентр {(measured_apo-h_target_m)/1000:+.3f} км; перицентр {(measured_peri-h_target_m)/1000:+.3f} км",
+        f"Орбита в момент отсчёта по kRPC: апоцентр {altitude_km(row['apoapsis_m'])} км; перицентр {altitude_km(row['periapsis_m'])} км",
+        f"Отклонение от заданной высоты {h_target_m/1000:.1f} км: апоцентр {altitude_km(row['apoapsis_m'], h_target_m)} км; перицентр {altitude_km(row['periapsis_m'], h_target_m)} км",
     ]
     return "\n".join(lines)
 
