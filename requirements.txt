@@ -1,0 +1,4 @@
+# Python 3.12+ (autonomous tested: Python 3.12.16 on Linux).
+# Tested direct dependencies; the KSP client is optional for offline computation.
+numpy==2.5.5
+matplotlib==3.11.2

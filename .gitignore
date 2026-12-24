@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.mp4
+*.mov
+*.mkv
+*.zip
+~$*
+/telemetria_*.csv
+/runs/
