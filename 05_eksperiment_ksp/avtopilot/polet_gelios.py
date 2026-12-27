@@ -106,7 +106,6 @@ class Missiya:
     Имена внешних свойств (deployed, safe_state, state и т. п.) сохраняются.
     """
     def __init__(self, center, file, checked):
-        # center, file и checked — прежние аргументы публичного конструктора.
         self.center = center
         self.file = file
         self.checked = checked
@@ -465,77 +464,6 @@ class Missiya:
         print("Посадка подтверждена:", self.ship.situation)
 
 
-    # Старые имена методов сохранены для совместимости; сам контроллер вызывает русские имена.
-    def select(self, ship):
-        """Совместимое старое имя; используйте vybrat_apparat."""
-        return self.vybrat_apparat(ship)
-
-    def zapis(self, stage):
-        """Совместимое старое имя; используйте zapisat_telemetriyu."""
-        return self.zapisat_telemetriyu(stage)
-
-    def fuel(self, required=0):
-        """Совместимое старое имя; используйте proverit_zapas."""
-        return self.proverit_zapas(required)
-
-    def wait(self, remaining):
-        """Совместимое старое имя; используйте ozhidat_sobytie."""
-        return self.ozhidat_sobytie(remaining)
-
-    def burn(self, name, condition, prograde=True):
-        """Совместимое старое имя; используйте vypolnit_razgon."""
-        return self.vypolnit_razgon(name, condition, prograde)
-
-    def check_orbit(self, target=None):
-        """Совместимое старое имя; используйте proverit_orbitu."""
-        return self.proverit_orbitu(target)
-
-    def start_engine(self, timeout):
-        """Совместимое старое имя; используйте zapustit_dvigatel."""
-        return self.zapustit_dvigatel(timeout)
-
-    def upper_stage(self):
-        """Совместимое старое имя; используйте pereiti_na_verhnyuyu_stupen."""
-        return self.pereiti_na_verhnyuyu_stupen()
-
-    def ascent(self):
-        """Совместимое старое имя; используйте vyvedenie."""
-        return self.vyvedenie()
-
-    def hohmann_transfer(self):
-        """Совместимое старое имя; используйте perehod_gomana."""
-        return self.perehod_gomana()
-
-    def deorbit(self):
-        """Совместимое старое имя; используйте shod_s_orbity."""
-        return self.shod_s_orbity()
-
-    def retrograde(self, timeout=30):
-        """Совместимое старое имя; используйте orientirovat_protiv_dvizheniya."""
-        return self.orientirovat_protiv_dvizheniya(timeout)
-
-    def separate(self):
-        """Совместимое старое имя; используйте otdelit_stupen."""
-        return self.otdelit_stupen()
-
-    def parachutes(self):
-        """Совместимое старое имя; используйте nayti_parashyuty."""
-        return self.nayti_parashyuty()
-
-    def descend_until(self, waiting, stage, limit, interval):
-        """Совместимое старое имя; используйте ozhidat_snizheniya."""
-        return self.ozhidat_snizheniya(waiting, stage, limit, interval)
-
-    def entry(self):
-        """Совместимое старое имя; используйте vhod_v_atmosferu."""
-        return self.vhod_v_atmosferu()
-
-    def land(self):
-        """Совместимое старое имя; используйте posadka."""
-        return self.posadka()
-
-
-
 def zadat_vysotu_raskrytiya(parashyut):
     try:
         parashyut.deploy_altitude = FULL_OPEN
@@ -570,35 +498,6 @@ def main(checked=False):
     finally:
         soedinenie.close()
 
-
-
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-Mission = Missiya
-
-def pitch(height):
-    """Совместимое старое имя; используйте tangazh."""
-    return tangazh(height)
-
-def crossing_time(orbit, now, radius):
-    """Совместимое старое имя; используйте vremya_peresecheniya."""
-    return vremya_peresecheniya(orbit, now, radius)
-
-def has_engine(part):
-    """Совместимое старое имя; используйте est_dvigatel."""
-    return est_dvigatel(part)
-
-def engine_separator(vessel):
-    """Совместимое старое имя; используйте nayti_razdelitel."""
-    return nayti_razdelitel(vessel)
-
-def check_shield(vessel):
-    """Совместимое старое имя; используйте proverit_teplozashchitu."""
-    return proverit_teplozashchitu(vessel)
-
-def set_altitude(chute):
-    """Совместимое старое имя; используйте zadat_vysotu_raskrytiya."""
-    return zadat_vysotu_raskrytiya(chute)
 
 if __name__ == "__main__":
     main()
