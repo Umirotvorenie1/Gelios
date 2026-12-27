@@ -108,17 +108,6 @@ def grafik_sravneniya(papka_vyvoda, istochnik):
         plt.close(fig)
 
 
-
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-def table_data(source):
-    """Совместимое старое имя; используйте chitat_tablicu."""
-    return chitat_tablicu(source)
-
-def plot_comparison(output_dir, source):
-    """Совместимое старое имя; используйте grafik_sravneniya."""
-    return grafik_sravneniya(output_dir, source)
-
 if __name__ == "__main__":
     _podgotovka.kodirovka_vyvoda()
     parser_argumentov = argparse.ArgumentParser(description=__doc__)

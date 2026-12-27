@@ -55,13 +55,6 @@ def proverit_orbitu(put_k_konsoli=KONSOL, tolko_teoriya=False):
         raise ValueError("Архивная консоль не прошла проверку контрольных значений")
 
 
-
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-def check(console_path=KONSOL, theory_only=False):
-    """Совместимое старое имя; используйте proverit_orbitu."""
-    return proverit_orbitu(console_path, theory_only)
-
 if __name__ == "__main__":
     _podgotovka.kodirovka_vyvoda()
     parser_argumentov = argparse.ArgumentParser(description=__doc__)

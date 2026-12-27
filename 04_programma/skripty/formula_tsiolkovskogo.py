@@ -13,12 +13,6 @@ def raschet_delta_v(m0, m1, isp):
     return rezultat
 
 
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-def delta_v(m0, m1, isp):
-    """Совместимое старое имя; используйте raschet_delta_v."""
-    return raschet_delta_v(m0, m1, isp)
-
 if __name__ == "__main__":
     _podgotovka.kodirovka_vyvoda()
     p = argparse.ArgumentParser(description=__doc__)
