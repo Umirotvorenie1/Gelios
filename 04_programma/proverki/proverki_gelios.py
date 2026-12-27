@@ -356,7 +356,7 @@ f.main(checked=sys.argv[2]=='checked')
             with self.assertRaises(FileExistsError):
                 perevesti_zagolovok_csv(ISHODNYI_CSV, put_kopii)
         self.assertEqual(ISHODNYI_CSV.read_bytes(), original)
-        self.assertTrue(hasattr(kontroller.Missiya, "check_orbit"))
+        self.assertTrue(hasattr(kontroller.Missiya, "proverit_orbitu"))
 
 
 if __name__=='__main__':
