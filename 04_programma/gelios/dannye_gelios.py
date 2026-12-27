@@ -200,28 +200,3 @@ def grafik_vyvedeniya(pole, imya_grafika, podpis_y, papka_vyvoda=REZULTATY, tele
             fig.savefig(papka / "grafiki" / imya_grafika, dpi=190)
     finally:
         plt.close(fig)
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-def finite_number(value, label):
-    """Совместимое старое имя; используйте konechnoe_chislo."""
-    return konechnoe_chislo(value, label)
-
-def read_telemetry(path=ISHODNYI_CSV, required=('stage', 't_s')):
-    """Совместимое старое имя; используйте chitat_telemetriyu."""
-    return chitat_telemetriyu(path, required)
-
-def values_with_gaps(rows, fields, max_gap_s=1.0):
-    """Совместимое старое имя; используйте ryady_s_probelami."""
-    return ryady_s_probelami(rows, fields, max_gap_s)
-
-def console_delta(stage, text):
-    """Совместимое старое имя; используйте delta_v_iz_konsoli."""
-    return delta_v_iz_konsoli(stage, text)
-
-def console_altitudes(stage, text):
-    """Совместимое старое имя; используйте vysoty_iz_konsoli."""
-    return vysoty_iz_konsoli(stage, text)
-
-def ascent_series(field, target, ylabel, output_dir=REZULTATY, telemetry=ISHODNYI_CSV):
-    """Совместимое старое имя; используйте grafik_vyvedeniya."""
-    return grafik_vyvedeniya(field, target, ylabel, output_dir, telemetry)

@@ -19,23 +19,6 @@ def papka_rezultatov(papka_vyvoda: Path, kategoriya: str) -> Path:
     (papka / "grafiki").mkdir(parents=True, exist_ok=True)
     return papka
 
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-ROOT = KOREN
-
-RESULTS = REZULTATY
-
-TELEMETRY = TELEMETRIYA
-
-RAW_CSV = ISHODNYI_CSV
-
-CONSOLE = KONSOL
-
-SCREEN_CSV = CSV_KADROV
-
-def output_folder(output_dir, category):
-    """Совместимое старое имя; используйте papka_rezultatov."""
-    return papka_rezultatov(output_dir, category)
-
 
 @contextmanager
 def sohranit_nabor(papka_vyvoda):
