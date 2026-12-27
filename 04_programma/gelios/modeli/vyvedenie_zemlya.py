@@ -152,24 +152,6 @@ def main(output_dir=REZULTATY):
     print(f"dt/2: t={utochnennyi[-1][0]:.3f}s h={(np.linalg.norm(utochnennyi[-1][2][:2])-R)/1000:.5f}km")
 
 
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-def acceleration(t, state, powered, turn):
-    """Совместимое старое имя; используйте uskorenie."""
-    return uskorenie(t, state, powered, turn)
-
-def rk4(t, s, dt, powered, turn):
-    """Совместимое старое имя; используйте shag_rk4."""
-    return shag_rk4(t, s, dt, powered, turn)
-
-def apoapsis(s):
-    """Совместимое старое имя; используйте raschet_apotsentra."""
-    return raschet_apotsentra(s)
-
-def simulate(turn=115.0, dt=DT):
-    """Совместимое старое имя; используйте raschet_vyvedeniya."""
-    return raschet_vyvedeniya(turn, dt)
-
 if __name__ == "__main__":
     parser_argumentov = argparse.ArgumentParser(description=__doc__)
     parser_argumentov.add_argument("--output-dir", type=Path, default=REZULTATY)

@@ -260,24 +260,6 @@ def _sformirovat_ksp(papka_vyvoda, polet, segmenty, razgon1, razgon2, dv1, dv2, 
     fig.tight_layout(); fig.savefig(FIG / "vhod_i_parashyut_ksp.png", dpi=220, bbox_inches="tight"); plt.close(fig)
 
 
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-def solve_kepler(mean_anomaly, e):
-    """Совместимое старое имя; используйте reshit_uravnenie_keplera."""
-    return reshit_uravnenie_keplera(mean_anomaly, e)
-
-def theory_results(output_dir=REZULTATY):
-    """Совместимое старое имя; используйте rezultaty_teorii."""
-    return rezultaty_teorii(output_dir)
-
-def recorded_delta_v(burn):
-    """Совместимое старое имя; используйте delta_v_po_zapisi."""
-    return delta_v_po_zapisi(burn)
-
-def ksp_analysis(output_dir=REZULTATY, telemetry=ISHODNYI_CSV, console_path=KONSOL):
-    """Совместимое старое имя; используйте analiz_ksp."""
-    return analiz_ksp(output_dir, telemetry, console_path)
-
 if __name__ == "__main__":
     parser_argumentov = argparse.ArgumentParser(description=__doc__)
     parser_argumentov.add_argument("--mode", choices=("theory", "ksp"), default="theory")

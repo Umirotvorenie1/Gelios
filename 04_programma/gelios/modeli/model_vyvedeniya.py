@@ -251,41 +251,6 @@ def main() -> None:
     print("Результат не считается подтверждением выхода на устойчивую орбиту: проверяйте апоцентр, перицентр и эксцентриситет.")
 
 
-
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-BODY_DEFAULTS = PARAMETRY_PLANET
-
-Stage = Stupen
-
-def finite_positive(value, label, allow_zero=False):
-    """Совместимое старое имя; используйте polozhitelnoe_chislo."""
-    return polozhitelnoe_chislo(value, label, allow_zero)
-
-def load_config(path):
-    """Совместимое старое имя; используйте chitat_nastroiki."""
-    return chitat_nastroiki(path)
-
-def pitch_angle(altitude_m, points):
-    """Совместимое старое имя; используйте ugol_tangazha."""
-    return ugol_tangazha(altitude_m, points)
-
-def derivatives(state, cfg, stage):
-    """Совместимое старое имя; используйте proizvodnye."""
-    return proizvodnye(state, cfg, stage)
-
-def rk4_step(state, step, cfg, stage):
-    """Совместимое старое имя; используйте shag_rk4."""
-    return shag_rk4(state, step, cfg, stage)
-
-def orbital_elements(state, mu):
-    """Совместимое старое имя; используйте parametry_orbity."""
-    return parametry_orbity(state, mu)
-
-def run(cfg, csv_path):
-    """Совместимое старое имя; используйте raschet_po_nastroikam."""
-    return raschet_po_nastroikam(cfg, csv_path)
-
 if __name__ == "__main__":
     # Файл можно вызвать непосредственно как самостоятельный дополнительный шаблон.
     import sys

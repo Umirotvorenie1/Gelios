@@ -178,35 +178,6 @@ def main() -> None:
         print(sravnit_telemetriyu(argumenty.telemetry, planeta, argumenty.telemetry_target_km * 1000.0))
 
 
-
-
-# Совместимость с предыдущими версиями и ссылками. Новый код использует русские имена.
-BODIES = PLANETY
-
-Body = Planeta
-
-Hohmann = PerehodGomana
-
-def hohmann(body, h1_m, h2_m):
-    """Совместимое старое имя; используйте raschet_perehoda."""
-    return raschet_perehoda(body, h1_m, h2_m)
-
-def deorbit_dv(body, apoapsis_radius_m, periapsis_altitude_m):
-    """Совместимое старое имя; используйте raschet_shoda."""
-    return raschet_shoda(body, apoapsis_radius_m, periapsis_altitude_m)
-
-def describe(result, return_periapsis_m):
-    """Совместимое старое имя; используйте opisat_raschet."""
-    return opisat_raschet(result, return_periapsis_m)
-
-def altitude_km(metres, target=0):
-    """Совместимое старое имя; используйте vysota_km."""
-    return vysota_km(metres, target)
-
-def compare_telemetry(path, body, h_target_m):
-    """Совместимое старое имя; используйте sravnit_telemetriyu."""
-    return sravnit_telemetriyu(path, body, h_target_m)
-
 if __name__ == "__main__":
     from ..cli import vypolnit_cli
     vypolnit_cli(main)
