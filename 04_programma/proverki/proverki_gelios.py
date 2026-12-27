@@ -319,34 +319,21 @@ f.main(checked=sys.argv[2]=='checked')
             missiya.proverit_orbitu(800_000.)
 
 
-    def test_sovmestimost_staryh_imen(self):
-        """Те же результаты при обращении по старым и новым именам."""
-        from gelios.modeli import model_orbity as orbitalnaya_model
-        from gelios.modeli import vyvedenie_zemlya as model_vyvedeniya
-        from gelios import dannye_gelios as dannye
-        from formula_tsiolkovskogo import delta_v, raschet_delta_v
-        import numpy as np
-        self.assertIs(orbitalnaya_model.Body, orbitalnaya_model.Planeta)
-        self.assertIs(orbitalnaya_model.Hohmann, orbitalnaya_model.PerehodGomana)
-        self.assertIs(kontroller.Mission, kontroller.Missiya)
+    def test_perehod_i_zhurnal(self):
         import io
-        potok = io.StringIO()
-        staraya_missiya = kontroller.Mission(center=Mock(), file=potok, checked=False)
-        self.assertIs(staraya_missiya.file, potok)
-        planeta = orbitalnaya_model.PLANETY["kerbin"]
-        self.assertEqual(orbitalnaya_model.hohmann(body=planeta, h1_m=200000, h2_m=800000),
-                         orbitalnaya_model.raschet_perehoda(planeta, 200000, 800000))
-        self.assertEqual(delta_v(m0=5000, m1=4000, isp=300), raschet_delta_v(5000, 4000, 300))
-        stroki_starye, dv_staryi = model_vyvedeniya.simulate(turn=115., dt=.25)
-        stroki_novye, dv_novyi = model_vyvedeniya.raschet_vyvedeniya(vremya_povorota=115., dt=.25)
-        self.assertEqual(dv_staryi, dv_novyi)
-        np.testing.assert_array_equal(stroki_starye[-1][2], stroki_novye[-1][2])
-        for funktsiya in (dannye.finite_number, dannye.konechnoe_chislo):
-            with self.assertRaisesRegex(ValueError, "требуется число"):
-                funktsiya("не число", "проверка")
-        self.assertEqual(dannye.read_telemetry(required=("stage", "t_s")),
-                         dannye.chitat_telemetriyu(trebuemye_polya=("stage", "t_s")))
+        from gelios.modeli.model_orbity import PLANETY, raschet_perehoda
+        from gelios.dannye_gelios import konechnoe_chislo
+        from formula_tsiolkovskogo import raschet_delta_v
 
+        potok = io.StringIO()
+        missiya = kontroller.Missiya(center=Mock(), file=potok, checked=False)
+        self.assertIs(missiya.file, potok)
+        self.assertEqual(next(csv.reader(io.StringIO(potok.getvalue()))), list(kontroller.FIELDS))
+        perehod = raschet_perehoda(PLANETY["kerbin"], 200000, 800000)
+        self.assertAlmostEqual(perehod.dv1_m_s + perehod.dv2_m_s, 503.044, places=3)
+        self.assertAlmostEqual(raschet_delta_v(5000, 4000, 300), 656.487212, places=5)
+        with self.assertRaisesRegex(ValueError, "требуется число"):
+            konechnoe_chislo("не число", "проверка")
 
     def test_russkie_zagolovki_telemetrii(self):
         from gelios.puti import ISHODNYI_CSV, CSV_PO_RUSSKI
