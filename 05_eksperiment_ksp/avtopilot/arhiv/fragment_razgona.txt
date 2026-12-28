@@ -1,0 +1,89 @@
+Сохраненная версия gelios_flight_213607.py. Фрагменты для чтения. Точное совпадение файла с исполнявшимся кодом по одному журналу установить нельзя.
+
+ 570  def burn_until(condition, prograde, stage_name, timeout=TIMEOUT):
+ 571      set_burn_direction(prograde)
+ 572  
+ 573      start = time.time()
+ 574      previous_time = space_center.ut
+ 575      dv_used = 0
+ 576  
+ 577      print("\nМанёвр:", stage_name)
+ 578  
+ 579      if not condition():
+ 580          stop_engine()
+ 581          print("Дополнительный разгон не требуется.")
+ 582          return 0
+ 583  
+ 584      vessel.control.throttle = 1.0
+ 585      time.sleep(1)
+ 586  
+ 587      if vessel.available_thrust < THRUST_LIMIT:
+ 588          stop_engine()
+ 589          print_engine_status()
+ 590          raise RuntimeError(
+ 591              "Двигатель не выдаёт тягу: " + stage_name
+ 592          )
+ 593  
+ 594      while condition():
+ 595          if time.time() - start > timeout:
+ 596              stop_engine()
+ 597              raise RuntimeError(
+ 598                  "Превышено время выполнения: " + stage_name
+ 599              )
+ 600  
+ 601          if vessel.available_thrust < THRUST_LIMIT:
+ 602              stop_engine()
+ 603              print_engine_status()
+ 604              raise RuntimeError(
+ 605                  "Тяга пропала во время манёвра: " + stage_name
+ 606              )
+ 607  
+ 608          current_time = space_center.ut
+ 609          dv_used += (
+ 610              vessel.thrust / vessel.mass
+ 611              * max(0, current_time - previous_time)
+ 612          )
+ 613          previous_time = current_time
+ 614  
+ 615          zapis(stage_name)
+ 616          time.sleep(DT)
+ 617  
+ 618      stop_engine()
+ 619  
+ 620      print("Манёвр завершён.")
+ 621      print(
+ 622          "Расчётный израсходованный Δv:",
+ 623          round(dv_used, 1),
+ 624          "м/с"
+ 625      )
+ 626  
+ 627      return dv_used
+ 628  
+ 838      burn_until(
+ 839          lambda: (
+ 840              vessel.orbit.apoapsis_altitude
+ 841              < H_ORBIT_2 - ORBIT_TOLERANCE
+ 842          ),
+ 843          True,
+ 844          "Первый импульс Гомана"
+ 845      )
+ 846  
+ 847      print("Переходная орбита создана.")
+ 848  
+ 849      wait_for_apsis(
+ 850          lambda: vessel.orbit.time_to_apoapsis,
+ 851          "апоцентра переходной орбиты"
+ 852      )
+ 853  
+ 854      burn_until(
+ 855          lambda: (
+ 856              vessel.orbit.periapsis_altitude
+ 857              < H_ORBIT_2 - ORBIT_TOLERANCE
+ 858          ),
+ 859          True,
+ 860          "Второй импульс Гомана"
+ 861      )
+ 862  
+ 863      check_orbit()
+ 864  
+ 865      print("\nПереход завершён.")

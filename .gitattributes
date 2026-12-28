@@ -1,0 +1,20 @@
+# Preserve exact bytes of all materials listed in kontrolnye_summy.sha256
+02_fizicheskaya_model/shemy/orbity_i_napravleniya.png -text
+02_fizicheskaya_model/shemy/orbity_i_napravleniya.svg -text
+04_programma/sravnenie_metodov/zamery_1_arhiv.txt -text
+04_programma/sravnenie_metodov/zamery_2_arhiv.txt -text
+05_eksperiment_ksp/apparat/gelios_1.craft -text
+05_eksperiment_ksp/avtopilot/arhiv/fragment_razgona.txt -text
+05_eksperiment_ksp/telemetriya/konsol_213607.txt -text
+05_eksperiment_ksp/telemetriya/telemetriya_213607_ishodnik.csv -text
+05_eksperiment_ksp/telemetriya/telemetriya_213607_ru.csv -text
+06_rezultaty/eksperiment/grafiki/dinamicheskoe_davlenie_arhiv.png -text
+06_rezultaty/eksperiment/grafiki/profil_missii_arhiv.png -text
+06_rezultaty/eksperiment/grafiki/spusk_na_parashyute_arhiv.png -text
+06_rezultaty/eksperiment/grafiki/vyvedenie_ksp_arhiv.png -text
+06_rezultaty/proishozhdenie/avtonomnaya_proverka_arhiv.txt -text
+06_rezultaty/proishozhdenie/dannye_skorosti_arhiv.json -text
+06_rezultaty/sravnenie/sravnenie_rascheta_s_ksp_kadry.csv -text
+06_rezultaty/sravnenie/tablitsa_sravneniya.csv -text
+06_rezultaty/teoriya/grafiki/perehod_vokrug_zemli_arhiv.png -text
+06_rezultaty/teoriya/grafiki/zemlya_arhiv.png -text

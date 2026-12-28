@@ -1,0 +1,2 @@
+-r ../requirements.txt
+-r ../05_eksperiment_ksp/avtopilot/requirements.txt

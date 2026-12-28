@@ -1,0 +1,44 @@
+{
+  "body": "kerbin",
+  "body_constants": {
+    "mu_m3_s2": 3531600000000.0,
+    "radius_m": 600000.0
+  },
+  "atmosphere": {
+    "rho0_kg_m3": null,
+    "scale_height_m": null,
+    "top_m": null
+  },
+  "rocket": {
+    "payload_mass_kg": null,
+    "initial_east_speed_m_s": null,
+    "time_step_s": 0.05,
+    "max_time_s": 1200.0,
+    "pitch_program_deg": [
+      [0.0, 0.0],
+      [1000.0, 0.0],
+      [45000.0, 90.0]
+    ]
+  },
+  "stages": [
+    {
+      "name": "Первая ступень",
+      "dry_mass_kg": null,
+      "propellant_mass_kg": null,
+      "thrust_n": null,
+      "isp_s": null,
+      "cd": null,
+      "reference_area_m2": null
+    },
+    {
+      "name": "Вторая ступень",
+      "dry_mass_kg": null,
+      "propellant_mass_kg": null,
+      "thrust_n": null,
+      "isp_s": null,
+      "cd": null,
+      "reference_area_m2": null
+    }
+  ],
+  "_notes": "Это шаблон, а не набор параметров для расчёта. Не заменяйте null догадками: внесите значения из KSP/VAB, конфигураций деталей и измерений полёта. Атмосфера Kerbin в KSP не строго экспоненциальна, поэтому такая модель остаётся приближением."
+}
